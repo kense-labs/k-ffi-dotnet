@@ -1,0 +1,8 @@
+{
+  "scope": "托管运行时调用桥，校验 AppDomain 存活、GC 固定句柄状态与参数封送上限。",
+  "domain": "域存活、GC 固定标志与参数个数 0..10 共 36 组托管方法调用校验。",
+  "mutant": [
+    "    if !rt.domain_alive || !rt.gc_pinned {",
+    "    if !rt.domain_alive {"
+  ]
+}
