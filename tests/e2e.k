@@ -14,5 +14,6 @@ fn main() {
     rt.gc_pinned = true;
     let too_many = ffi_dotnet::invoke_managed(rt, 100, 9);
     assert(!too_many.ok && too_many.rc == 2);
+    assert(ffi_dotnet::dotnet_diagnostic(99) == "invalid method token or marshaled argument count");
     print("E2E OK");
 }
