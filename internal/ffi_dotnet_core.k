@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_dotnet_core;
 
 import std;
 

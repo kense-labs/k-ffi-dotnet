@@ -1,7 +1,7 @@
 namespace ffi_dotnet;
 
 import std;
-import .internal.core;
+import .internal.ffi_dotnet_core;
 
 struct ManagedBridge {
     domain_alive: bool = true,
@@ -26,7 +26,7 @@ fn invoke_managed(rt: ManagedBridge&, method_token: i64, argc: i64) -> ManagedRe
     if !rt.domain_alive || !rt.gc_pinned {
         return ManagedResult { ok: false, rc: 1, token: 0 };
     }
-    if method_token <= 0 || !core::marshal_valid(argc, rt.max_args) {
+    if method_token <= 0 || !ffi_dotnet_core::marshal_valid(argc, rt.max_args) {
         return ManagedResult { ok: false, rc: 2, token: 0 };
     }
     rt.invocations += 1;
