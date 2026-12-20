@@ -1,6 +1,6 @@
 # k-ffi-dotnet
 
-K1037 · 托管调用桥 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1037 · 托管调用桥 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 托管运行时调用桥，校验 AppDomain 存活、GC 固定句柄状态与参数封送上限。
 
@@ -11,7 +11,7 @@ K1037 · 托管调用桥 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_dotnet;`：
 
 ```sh
-k add kense-labs/k-ffi-dotnet --version "^0.1.0"
+k add kense-labs/k-ffi-dotnet --version "^0.1.1"
 k lock
 k audit
 ```
