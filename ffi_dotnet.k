@@ -16,13 +16,13 @@ struct ManagedResult {
     token: i64  = 0,
 }
 
-fn dotnet_diagnostic(rc: i64) -> const u8[:] {
+inline fn dotnet_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "AppDomain unloaded or target buffer not GC-pinned"; }
     return "invalid method token or marshaled argument count";
 }
 
-fn invoke_managed(rt: ManagedBridge&, method_token: i64, argc: i64) -> ManagedResult {
+inline fn invoke_managed(rt: ManagedBridge&, method_token: i64, argc: i64) -> ManagedResult {
     if !rt.domain_alive || !rt.gc_pinned {
         return ManagedResult { ok: false, rc: 1, token: 0 };
     }
